@@ -495,24 +495,6 @@
   background: #f5d400;
 }
 
-/* Botón flotante para reabrir el panel si lo minimizan del todo */
-#gpm-reopen-btn {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 999999;
-  background: #1a73e8;
-  color: #fff;
-  border: none;
-  border-radius: 24px;
-  padding: 10px 16px;
-  font-size: 13px;
-  font-family: "Google Sans", Roboto, Arial, sans-serif;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  cursor: pointer;
-  display: none;
-}
-
 /* Modal de confirmación (reemplaza el confirm() nativo del navegador) */
 .gpm-confirm-overlay {
   position: fixed;

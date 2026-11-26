@@ -28,9 +28,8 @@
   const POSITION_KEY = "gpm_panel_position";
   const COLLAPSED_KEY = "gpm_panel_colapsado";
   const COFFEE_LINK = "https://www.paypal.com/paypalme/MateoRazquin";
-  // Desactivado temporalmente para la prueba con el profesor invitado a
-  // testear — poné esto en `true` para reactivar la sección de donación.
-  const SHOW_DONATE_SECTION = false;
+  // Sección de donación ("Invitame un café"). Poner en `false` para ocultarla.
+  const SHOW_DONATE_SECTION = true;
 
   // Palabras clave (normalizadas, sin tildes) para ubicar botones/menuítems
   // por texto visible o aria-label, en vez de depender de un selector CSS
@@ -98,7 +97,6 @@
       runBtn: "Configurar Grupos en Meet",
       donateQuestion: "¿Te sirvió esta herramienta?",
       donateBtn: "☕ Invitame un café",
-      reopenBtn: "Grupos Meet",
       cancelBtn: "Cancelar",
       deleteBtnLabel: "Eliminar",
       saveBtnLabel: "Guardar",
@@ -192,7 +190,6 @@
       runBtn: "Set Up Groups in Meet",
       donateQuestion: "Did this tool help you?",
       donateBtn: "☕ Buy me a coffee",
-      reopenBtn: "Meet Groups",
       cancelBtn: "Cancel",
       deleteBtnLabel: "Delete",
       saveBtnLabel: "Save",
@@ -325,7 +322,7 @@
     currentLang = lang;
     await saveStoredLang(currentLang);
 
-    // #gpm-panel, #gpm-reopen-btn y los overlays son hermanos dentro de un
+    // #gpm-panel y los overlays son hermanos dentro de un
     // <div> contenedor anónimo que injectPanel() crea; removerlo entero
     // evita dejar un div vacío huérfano en el body en cada cambio.
     document.getElementById("gpm-panel")?.parentElement?.remove();
@@ -364,9 +361,21 @@
   }
 
   function escapeHtml(str) {
-    const div = document.createElement("div");
-    div.textContent = str == null ? "" : String(str);
-    return div.innerHTML;
+    return (str == null ? "" : String(str))
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /** Reemplaza los hijos de `el` por el HTML dado. Lo parsea con DOMParser
+   *  (inerte: no ejecuta scripts ni handlers) en vez de asignar innerHTML,
+   *  que es lo que marca el linter de Mozilla (addons-linter). Todo valor
+   *  dinámico que entra en `html` debe pasar antes por escapeHtml(). */
+  function setHTML(el, html) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    el.replaceChildren(...doc.body.childNodes);
   }
 
   function sleep(ms) {
@@ -727,7 +736,6 @@
           }
         </div>
       </div>
-      <button id="gpm-reopen-btn">${t("reopenBtn")}</button>
 
       <div id="gpm-confirm-overlay" class="gpm-confirm-overlay gpm-hidden">
         <div class="gpm-confirm-box">
@@ -761,11 +769,11 @@
     if (!list) return;
 
     if (groupsCache.length === 0) {
-      list.innerHTML = `<div class="gpm-empty-hint">${t("emptyTeamsHint")}</div>`;
+      setHTML(list, `<div class="gpm-empty-hint">${t("emptyTeamsHint")}</div>`);
       return;
     }
 
-    list.innerHTML = groupsCache
+    const teamsHtml = groupsCache
       .map((g) => {
         const checked = selectedIds.has(g.idGrupo) ? "checked" : "";
         return `
@@ -778,6 +786,7 @@
         `;
       })
       .join("");
+    setHTML(list, teamsHtml);
 
     list.querySelectorAll(".gpm-team-check").forEach((cb) => {
       cb.addEventListener("change", (e) => {
@@ -856,7 +865,7 @@
     if (!container) return;
 
     if (!resumen || resumen.length === 0) {
-      container.innerHTML = "";
+      container.replaceChildren();
       return;
     }
 
@@ -922,12 +931,15 @@
       })
       .join("");
 
-    container.innerHTML = `
+    setHTML(
+      container,
+      `
       <details class="gpm-cheatsheet-outer" open>
         <summary>${t("cheatSheetSummary", totalAsignados, totalProblemas)}</summary>
         <div class="gpm-cheatsheet-list">${filas}</div>
       </details>
-    `;
+    `
+    );
   }
 
   /**
@@ -1025,13 +1037,15 @@
     const select = document.getElementById("gpm-course-select");
     if (!select) return;
     const ids = Object.keys(coursesCache);
-    select.innerHTML = ids
-      .map((id) => {
-        const nombre = (coursesCache[id] && coursesCache[id].nombre) || "Curso";
-        const selected = id === activeCourseId ? "selected" : "";
-        return `<option value="${escapeHtml(id)}" ${selected}>${escapeHtml(nombre)}</option>`;
+    select.replaceChildren(
+      ...ids.map((id) => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = (coursesCache[id] && coursesCache[id].nombre) || "Curso";
+        opt.selected = id === activeCourseId;
+        return opt;
       })
-      .join("");
+    );
   }
 
   async function handleCourseChange(e) {
@@ -1187,7 +1201,7 @@
     if (document.getElementById("gpm-panel")) return;
 
     const wrapper = document.createElement("div");
-    wrapper.innerHTML = panelHTML();
+    setHTML(wrapper, panelHTML());
     document.body.appendChild(wrapper);
 
     const panel = document.getElementById("gpm-panel");
@@ -1235,7 +1249,11 @@
     document.getElementById("gpm-import-file").addEventListener("change", handleImportJsonFile);
     if (SHOW_DONATE_SECTION) {
       document.getElementById("gpm-coffee")?.addEventListener("click", () => {
-        chrome.runtime.sendMessage({ type: "OPEN_EXTERNAL_LINK", url: COFFEE_LINK });
+        // Sólo abrimos https; noopener evita que la pestaña nueva tenga
+        // acceso a la de Meet.
+        if (/^https:\/\//i.test(COFFEE_LINK)) {
+          window.open(COFFEE_LINK, "_blank", "noopener,noreferrer");
+        }
       });
     }
 
@@ -1843,8 +1861,7 @@
     if (dentroDeReunion && !panelExiste) {
       injectPanel();
     } else if (!dentroDeReunion && panelExiste) {
-      document.getElementById("gpm-panel")?.remove();
-      document.getElementById("gpm-reopen-btn")?.remove();
+      document.getElementById("gpm-panel")?.parentElement?.remove();
     }
   }, 2000);
 })();

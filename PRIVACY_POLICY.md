@@ -1,10 +1,12 @@
 # Política de Privacidad — Grupos para Meet
 
-**Última actualización:** 26 de julio de 2026
+**Última actualización:** 26 de noviembre de 2026
 
 ## ¿Qué es "Grupos para Meet"?
 
-"Grupos para Meet" es una extensión de Chrome que ayuda a docentes a guardar la composición de sus salas de grupos de trabajo (breakout rooms) de Google Meet y reaplicarla automáticamente en clases futuras, para no tener que rearmar los mismos equipos a mano en cada sesión.
+"Grupos para Meet" es una extensión de navegador (Microsoft Edge y Mozilla Firefox) que ayuda a docentes a guardar la composición de sus salas de grupos de trabajo (breakout rooms) de Google Meet y reaplicarla automáticamente en clases futuras, para no tener que rearmar los mismos equipos a mano en cada sesión.
+
+Es una herramienta independiente: no está afiliada, patrocinada ni respaldada por Google. "Google Meet" es una marca de Google LLC.
 
 ## Qué datos maneja la extensión
 
@@ -17,17 +19,18 @@ Estos son exactamente los mismos datos que Meet ya le muestra al docente en pant
 
 ## Cómo se almacenan estos datos
 
-Toda la información (equipos guardados, nombres de los cursos, posición y preferencias del panel) se guarda **exclusivamente en el almacenamiento local del navegador** (`chrome.storage.local`), en el propio dispositivo del docente.
+Toda la información (equipos guardados, nombres de los cursos, posición y preferencias del panel) se guarda **exclusivamente en el almacenamiento local del navegador** (`storage.local`), en el propio dispositivo del docente.
 
-- **Nunca se envía a ningún servidor.** La extensión no tiene backend propio, no realiza llamadas de red con estos datos, y no los transmite a Google, a los desarrolladores de la extensión, ni a ningún tercero.
+- **Nunca se envía a ningún servidor.** La extensión no tiene backend propio, no realiza llamadas de red con estos datos, y no los transmite a Google, al desarrollador de la extensión, ni a ningún tercero.
 - **Nunca se vende ni se comparte** con anunciantes, servicios de analítica, ni ningún otro servicio externo.
 - **No hay seguimiento (tracking) ni analíticas** de ningún tipo dentro de la extensión.
-- Los datos permanecen guardados en el navegador del docente hasta que él mismo los borre (eliminando un equipo o un curso desde el propio panel de la extensión), hasta que desinstale la extensión, o hasta que limpie manualmente los datos de extensiones de Chrome.
+- Los datos permanecen guardados en el navegador del docente hasta que él mismo los borre (eliminando un equipo o un curso desde el propio panel de la extensión), hasta que desinstale la extensión, o hasta que limpie manualmente los datos de extensiones del navegador.
+- Si el docente usa la función "Exportar JSON", el archivo se descarga en su propio dispositivo; la extensión no lo envía a ningún lado.
 
 ## Por qué se solicitan los permisos que se solicitan
 
 - **`storage`**: para guardar los equipos, cursos y preferencias del panel localmente en el navegador, evitando así tener que rearmarlos en cada clase.
-- **`activeTab`** y acceso de host a **`https://meet.google.com/*`**: para poder leer la composición de las salas de grupos de trabajo dentro de la pestaña de Meet activa, y para escribir/asignar automáticamente a los alumnos guardados en su sala correspondiente.
+- Acceso de host a **`https://meet.google.com/*`**: para poder leer la composición de las salas de grupos de trabajo dentro de la pestaña de Meet, y para escribir/asignar automáticamente a los alumnos guardados en su sala correspondiente.
 
 La extensión no solicita ningún permiso adicional a los mencionados, y no se ejecuta ni tiene efecto en ningún sitio que no sea `meet.google.com`.
 
@@ -39,13 +42,13 @@ Es habitual que esta extensión se use en clases con estudiantes menores de edad
 - No existe ningún servidor, base de datos externa, ni servicio en la nube asociado a la extensión: todo permanece en el dispositivo del docente.
 - Es responsabilidad del docente o de la institución educativa asegurarse de que el uso de esta herramienta cumpla con las políticas de protección de datos de su propia institución o jurisdicción.
 
-## Declaración de Uso Limitado (Limited Use)
+## Uso limitado de los datos
 
-El uso y la transferencia de información que esta extensión obtiene desde Google Meet cumplen con la [Política de Datos de Usuario de Chrome Web Store](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), incluyendo los requisitos de Uso Limitado ("Limited Use").
+Los datos que la extensión lee desde Google Meet se usan únicamente para ofrecer la función descrita arriba (guardar y reaplicar equipos de trabajo). No se usan ni se transfieren para ningún otro propósito: ni publicidad, ni elaboración de perfiles, ni venta, ni cualquier otro fin no relacionado con esa función.
 
 ## Cambios a esta política
 
-Si en el futuro se agregan funciones que cambien la forma en que se manejan los datos (por ejemplo, sincronización en la nube), esta política se actualizará antes de publicar esa actualización, y se reflejará en la fecha de "Última actualización" de arriba.
+Si en el futuro se agregan funciones que cambien la forma en que se manejan los datos (por ejemplo, sincronización en la nube o licencias de pago), esta política se actualizará antes de publicar esa actualización, y se reflejará en la fecha de "Última actualización" de arriba.
 
 ## Contacto
 
@@ -55,11 +58,13 @@ Ante cualquier consulta sobre esta política o sobre el manejo de datos de la ex
 
 # Privacy Policy — Groups for Meet (English)
 
-**Last updated:** July 26, 2026
+**Last updated:** November 26, 2026
 
 ## What is "Groups for Meet"?
 
-"Groups for Meet" is a Chrome extension that helps teachers save the composition of their Google Meet breakout rooms and automatically reapply it in future classes, so they don't have to rebuild the same teams by hand every session.
+"Groups for Meet" is a browser extension (Microsoft Edge and Mozilla Firefox) that helps teachers save the composition of their Google Meet breakout rooms and automatically reapply it in future classes, so they don't have to rebuild the same teams by hand every session.
+
+It is an independent tool: it is not affiliated with, sponsored by, or endorsed by Google. "Google Meet" is a trademark of Google LLC.
 
 ## What data the extension handles
 
@@ -72,17 +77,18 @@ This is exactly the same data Meet already displays to the teacher on screen. Th
 
 ## How this data is stored
 
-All information (saved teams, course names, panel position and preferences) is stored **exclusively in the browser's local storage** (`chrome.storage.local`), on the teacher's own device.
+All information (saved teams, course names, panel position and preferences) is stored **exclusively in the browser's local storage** (`storage.local`), on the teacher's own device.
 
 - **It is never sent to any server.** The extension has no backend, makes no network calls with this data, and does not transmit it to Google, to the extension's developer, or to any third party.
 - **It is never sold or shared** with advertisers, analytics services, or any other external service.
 - **There is no tracking or analytics** of any kind within the extension.
-- Data stays in the teacher's browser until they delete it themselves (by removing a team or a course from the extension's own panel), until they uninstall the extension, or until they manually clear Chrome extension data.
+- Data stays in the teacher's browser until they delete it themselves (by removing a team or a course from the extension's own panel), until they uninstall the extension, or until they manually clear the browser's extension data.
+- If the teacher uses the "Export JSON" feature, the file is downloaded to their own device; the extension does not send it anywhere.
 
 ## Why the requested permissions are needed
 
 - **`storage`**: to save teams, courses, and panel preferences locally in the browser, so they don't need to be rebuilt every class.
-- **`activeTab`** and host access to **`https://meet.google.com/*`**: to read the breakout room composition within the active Meet tab, and to automatically type/assign saved students into their corresponding room.
+- Host access to **`https://meet.google.com/*`**: to read the breakout room composition within the Meet tab, and to automatically type/assign saved students into their corresponding room.
 
 The extension requests no permissions beyond those listed above, and has no effect on any site other than `meet.google.com`.
 
@@ -94,14 +100,14 @@ This extension is commonly used in classes with underage students. It's importan
 - There is no server, external database, or cloud service associated with the extension: everything stays on the teacher's device.
 - It is the responsibility of the teacher or educational institution to ensure use of this tool complies with their own institution's or jurisdiction's data protection policies.
 
-## Limited Use Disclosure
+## Limited use of data
 
-This extension's use and transfer of information received from Google Meet adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements.
+Data the extension reads from Google Meet is used only to provide the feature described above (saving and reapplying breakout-room teams). It is not used or transferred for any other purpose: no advertising, no profiling, no selling, and no other purpose unrelated to that feature.
 
 ## Changes to this policy
 
-If features are added in the future that change how data is handled (for example, cloud sync), this policy will be updated before that update is published, and the "Last updated" date above will be revised accordingly.
+If features are added in the future that change how data is handled (for example, cloud sync or paid licenses), this policy will be updated before that update is published, and the "Last updated" date above will be revised accordingly.
 
 ## Contact
 
-For any questions about this policy or how the extension handles data, contact: **[fill in with your contact email]**
+For any questions about this policy or how the extension handles data, contact: **razquinm@gmail.com**

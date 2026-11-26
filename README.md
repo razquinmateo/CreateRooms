@@ -1,6 +1,6 @@
 # Grupos para Meet
 
-Extensión de Chrome (Manifest V3) para docentes que usan **Google Meet** con
+Extensión de navegador (Manifest V3, para Microsoft Edge y Firefox) para docentes que usan **Google Meet** con
 **Salas de grupos de trabajo** (breakout rooms). Guarda la composición de
 equipos de alumnos y la reaplica automáticamente en las próximas clases, sin
 que el docente tenga que volver a arrastrar a cada alumno a mano cada vez.
@@ -123,24 +123,29 @@ el código, no para el docente.
 
 ```
 CreateRooms/
-├── manifest.json    Configuración de la extensión (Manifest V3)
+├── manifest.json     Configuración de la extensión (Manifest V3)
 ├── content.js        Toda la lógica: UI del panel, lectura/escritura del
-│                      DOM de Meet, automatización
-├── background.js     Service worker mínimo (sólo abre el link de donación)
-├── styles.css         Estilos del panel inyectado
-├── favicon.png        Ícono de la extensión (512×512, referenciado para los
-│                      tres tamaños que pide el manifest: 16/48/128)
-└── README.md          Este archivo
+│                     DOM de Meet, automatización
+├── styles.css        Estilos del panel inyectado
+├── favicon.png       Ícono original (512×512), fuente de los íconos
+├── icons/            Íconos 16/48/128 y logo de tienda (los genera build.py)
+├── build.py          Genera íconos y los .zip para Edge y Firefox (dist/)
+├── PRIVACY_POLICY.md Política de privacidad (es/en)
+└── README.md         Este archivo
 ```
 
-No hay build step ni dependencias externas — es JS/CSS plano.
+No hay dependencias externas ni empaquetado: el código es JS/CSS plano. Lo único
+que hay es `build.py`, que genera los íconos y los `.zip` para las tiendas.
 
 ## Instalación en modo desarrollador
 
-1. Ir a `chrome://extensions`.
-2. Activar "Modo de desarrollador" (arriba a la derecha).
-3. "Cargar descomprimida" → seleccionar esta carpeta (`CreateRooms`).
-4. Entrar a una reunión de Meet (con cuenta de Google Workspace que tenga
+1. Primera vez: `python3 build.py` (genera la carpeta `icons/` que usa el
+   manifest).
+2. Edge: ir a `edge://extensions`, activar "Modo de desarrollador" y "Cargar
+   descomprimida" → seleccionar esta carpeta (`CreateRooms`). Firefox: ir a
+   `about:debugging#/runtime/this-firefox` → "Cargar complemento temporal" →
+   elegir `manifest.json`.
+3. Entrar a una reunión de Meet (con cuenta de Google Workspace que tenga
    salas de grupos de trabajo habilitadas — **no funciona en cuentas
    personales gratuitas**, esa función requiere un plan pago de Workspace o
    Education).
@@ -301,18 +306,39 @@ equipos como al detectar quién está presente para reaplicarlos.
   toca sólo los datos del curso activo, y un curso con muchos equipos no
   hace más lenta o más pesada la operación de otro curso.
 - **El botón de donación** ("☕ Invitame un café") abre el link a través de
-  `background.js` (no directo desde el content script) para validar que sea
-  http/https antes de abrir la pestaña. Usa un link de **PayPal.Me**
+  `window.open` (con `noopener`, sólo https) desde el content script, sin
+  pasar por ningún service worker. Usa un link de **PayPal.Me**
   (`https://www.paypal.com/paypalme/MateoRazquin`) hardcodeado en la
   constante `COFFEE_LINK` al principio de `content.js` — ojo si se quiere
   cambiar: un link de `paypal.com/myaccount/...` (panel privado de la
   cuenta) NO sirve para esto, tiene que ser un link público de cobro tipo
   `paypal.me/usuario`.
-  - **Actualmente desactivada**: la constante `SHOW_DONATE_SECTION` en
-    `content.js` está en `false` (se apagó a propósito para la prueba con
-    el profesor invitado a testear). Con `false`, ni la sección ni el botón
-    se renderizan en el panel. Poner esa constante en `true` para
-    reactivarla.
+  - **Actualmente activada**: la constante `SHOW_DONATE_SECTION` en
+    `content.js` está en `true`. Poner en `false` para ocultar la sección y
+    el botón del panel.
+
+## Publicación en las tiendas (Edge y Firefox)
+
+```
+python3 build.py
+```
+
+Genera (necesita `pip install pillow` para los íconos):
+
+- `icons/` con los íconos reales 16/48/128 y `store-logo-300.png` (logo que
+  pide la ficha de Edge Add-ons). Sólo hace falta correrlo una vez antes de
+  cargar la carpeta sin empaquetar.
+- `dist/grupos-meet-edge.zip` → Microsoft Edge Add-ons.
+- `dist/grupos-meet-firefox.zip` → addons.mozilla.org. Es el mismo código, con
+  el `manifest.json` ampliado con `browser_specific_settings.gecko` (ID de la
+  extensión, Firefox mínimo 140 y `data_collection_permissions: none`, que
+  Mozilla exige a las extensiones nuevas). El ID (`FIREFOX_ID` en `build.py`)
+  no se puede cambiar una vez publicada.
+
+Antes de subir: correr `npx web-ext lint` sobre el zip/carpeta de Firefox, y
+publicar `PRIVACY_POLICY.md` en una URL pública (ambas tiendas piden el link).
+En las fichas aclarar que la extensión **no está afiliada a Google** y que
+funciona con Meet en español e inglés.
 
 ## Limitaciones conocidas
 
