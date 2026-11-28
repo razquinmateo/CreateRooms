@@ -28,7 +28,8 @@
   const POSITION_KEY = "gpm_panel_position";
   const COLLAPSED_KEY = "gpm_panel_colapsado";
   const COFFEE_LINK = "https://www.paypal.com/paypalme/MateoRazquin";
-  // Sección de donación ("Invitame un café"). Poner en `false` para ocultarla.
+  // Sección de donación ("Buy me a coffee"), plegada por defecto. Poner en
+  // `false` para ocultarla.
   const SHOW_DONATE_SECTION = true;
 
   // Palabras clave (normalizadas, sin tildes) para ubicar botones/menuítems
@@ -96,7 +97,7 @@
       actionTitle: "Acción",
       runBtn: "Configurar Grupos en Meet",
       donateQuestion: "¿Te sirvió esta herramienta?",
-      donateBtn: "☕ Invitame un café",
+      donateBtn: "☕ Buy me a coffee",
       cancelBtn: "Cancelar",
       deleteBtnLabel: "Eliminar",
       saveBtnLabel: "Guardar",
@@ -728,10 +729,10 @@
 
           ${
             SHOW_DONATE_SECTION
-              ? `<div class="gpm-donate">
-            <p>${t("donateQuestion")}</p>
+              ? `<details class="gpm-donate">
+            <summary>${t("donateQuestion")}</summary>
             <button class="gpm-coffee-btn" id="gpm-coffee">${t("donateBtn")}</button>
-          </div>`
+          </details>`
               : ""
           }
         </div>

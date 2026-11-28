@@ -32,8 +32,9 @@ ICON_SIZES = [16, 48, 128]
 
 # ID de la extensión en Firefox. Una vez publicada NO se puede cambiar.
 FIREFOX_ID = "grupos-para-meet@mateorazquin"
-# data_collection_permissions exige Firefox 140+ en escritorio.
+# data_collection_permissions exige Firefox 140+ en escritorio y 142+ en Android.
 FIREFOX_MIN_VERSION = "140.0"
+FIREFOX_ANDROID_MIN_VERSION = "142.0"
 
 
 def make_icons():
@@ -80,7 +81,8 @@ def main():
             "id": FIREFOX_ID,
             "strict_min_version": FIREFOX_MIN_VERSION,
             "data_collection_permissions": {"required": ["none"]},
-        }
+        },
+        "gecko_android": {"strict_min_version": FIREFOX_ANDROID_MIN_VERSION},
     }
     write_zip("grupos-meet-firefox.zip", firefox)
 
