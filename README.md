@@ -350,17 +350,3 @@ funciona con Meet en español e inglés.
   trabajo" es por texto visible — si Meet cambia el copy (o el idioma de la
   cuenta no es español/inglés), hay que sumar esas palabras a `KEYWORDS` en
   `content.js`.
-
-## Mejoras pendientes (roadmap)
-
-Por ahora no hay mejoras evaluadas pendientes de implementar. La última
-pendiente (verificar que la asignación se aplicó de verdad) ya se implementó
-— ver "Decisiones de diseño relevantes" más arriba.
-
-## Para retomar el desarrollo desde otro chat
-
-Si volvés a este proyecto en una conversación nueva con Claude, alcanza con
-decir algo como *"seguimos trabajando en la extensión de Meet, está en
-`~/proyectos/CreateRooms`, hay un README ahí con el contexto"* — este
-archivo tiene todo lo necesario para entender qué se decidió y por qué sin
-tener que releer el historial completo del chat anterior.
