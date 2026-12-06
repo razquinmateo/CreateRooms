@@ -3,7 +3,7 @@
   "use strict";
 
   // ▼ Cuando tengas el link de Firefox (AMO), pegalo acá entre las comillas. ▼
-  var FIREFOX_URL = "";
+  var FIREFOX_URL = "https://addons.mozilla.org/es-MX/firefox/addon/grupos-para-meet/";
 
   var root = document.documentElement;
   var KEY = "gpm-web-lang";
