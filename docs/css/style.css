@@ -36,9 +36,10 @@ code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:0 .3
 section{padding:40px 0}
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));list-style:none;padding:0;margin:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.step .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
-.step img{margin:12px 0 0;border:1px solid var(--line);border-radius:10px}
-.step p{margin:.3em 0 0}
+.step{display:flex;flex-direction:column}
+.step .n{align-self:flex-start;display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.step img{margin:auto 0 0;border:1px solid var(--line);border-radius:10px}
+.step p{margin:.3em 0 14px}
 .feat li::before{content:"✓ ";color:var(--accent-dark);font-weight:700}
 .feat .card{padding:14px 18px}
 .callout{background:#fff;border-left:6px solid var(--accent);border-radius:var(--r);padding:18px 22px}
