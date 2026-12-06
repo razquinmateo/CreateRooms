@@ -27,7 +27,12 @@ DIST = ROOT / "dist"
 ICONS = ROOT / "icons"
 
 # Archivos que van dentro del paquete (nada más: ni README, ni .md, ni build.py).
-PACKAGE_FILES = ["content.js", "styles.css"]
+PACKAGE_FILES = [
+    "content.js",
+    "styles.css",
+    "_locales/es/messages.json",
+    "_locales/en/messages.json",
+]
 ICON_SIZES = [16, 48, 128]
 
 # ID de la extensión en Firefox. Una vez publicada NO se puede cambiar.

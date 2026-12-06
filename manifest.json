@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Grupos para Meet - Salas de trabajo",
+  "name": "__MSG_extName__",
   "version": "1.0.0",
-  "description": "Organiza y asigna automáticamente a tus alumnos en las salas de grupos de trabajo de Google Meet, a partir de listas guardadas.",
+  "description": "__MSG_extDescription__",
+  "default_locale": "es",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

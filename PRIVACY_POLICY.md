@@ -1,6 +1,6 @@
 # Política de Privacidad — Grupos para Meet
 
-**Última actualización:** 26 de noviembre de 2026
+**Última actualización:** 28 de noviembre de 2026
 
 ## ¿Qué es "Grupos para Meet"?
 
@@ -34,6 +34,10 @@ Toda la información (equipos guardados, nombres de los cursos, posición y pref
 
 La extensión no solicita ningún permiso adicional a los mencionados, y no se ejecuta ni tiene efecto en ningún sitio que no sea `meet.google.com`.
 
+## Botón "Buy me a coffee"
+
+El panel incluye un botón opcional de donación. Si hacés clic, se abre una página de PayPal en una pestaña nueva. La extensión no envía ningún dato a PayPal. Si no hacés clic, no pasa nada.
+
 ## Uso en contextos educativos y con menores de edad
 
 Es habitual que esta extensión se use en clases con estudiantes menores de edad. Por eso es importante aclarar:
@@ -58,7 +62,7 @@ Ante cualquier consulta sobre esta política o sobre el manejo de datos de la ex
 
 # Privacy Policy — Groups for Meet (English)
 
-**Last updated:** November 26, 2026
+**Last updated:** November 28, 2026
 
 ## What is "Groups for Meet"?
 
@@ -91,6 +95,10 @@ All information (saved teams, course names, panel position and preferences) is s
 - Host access to **`https://meet.google.com/*`**: to read the breakout room composition within the Meet tab, and to automatically type/assign saved students into their corresponding room.
 
 The extension requests no permissions beyond those listed above, and has no effect on any site other than `meet.google.com`.
+
+## "Buy me a coffee" button
+
+The panel includes an optional donation button. If you click it, a PayPal page opens in a new tab. The extension sends no data to PayPal. If you don't click it, nothing happens.
 
 ## Use in educational contexts and with minors
 
